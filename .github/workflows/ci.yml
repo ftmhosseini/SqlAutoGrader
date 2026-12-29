@@ -43,20 +43,8 @@ jobs:
           node-version: 20
           cache: 'npm'
 
+      - run: rm -rf node_modules/.cache
       - run: npm ci
-
-      - name: Debug - verify env vars are set
-        run: |
-          echo "REACT_APP_FIREBASE_PROJECT_ID is set: ${{ env.REACT_APP_FIREBASE_PROJECT_ID != '' }}"
-          echo "Node version: $(node --version)"
-          ls scripts/
-
-      - name: Test npm start
-        run: |
-          npm start &
-          sleep 30
-          curl -v http://localhost:3000 || true
-          kill %1 || true
 
       - uses: cypress-io/github-action@v6
         with:
