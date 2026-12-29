@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "sql-auto-grader",
+    "prod": "sql-auto-grader"
+  },
+  "targets": {},
+  "etags": {}
+}
