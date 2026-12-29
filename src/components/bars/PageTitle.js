@@ -21,7 +21,7 @@ export const PageTitle = ({ title }) => {
     }}>
       <button onClick={() => navigate(-1)}
         style={{ 
-          background: "none", 
+          background: "#fff", 
           border: "none", 
           color: "#4e73df", 
           fontWeight: 600, 

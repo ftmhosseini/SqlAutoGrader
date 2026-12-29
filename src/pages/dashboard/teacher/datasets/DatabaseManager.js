@@ -243,8 +243,9 @@ function DatabaseManager() {
   };
 
   return (
-    <div className="dataset-manager">
+    <>
       <PageTitle title={"Dataset Manager"}/>
+      <div className="dataset-manager">
       {/* <PageTitle title="" /> */}
       <div className="dataset-hero">
         <div>
@@ -588,6 +589,7 @@ function DatabaseManager() {
         </section>
       )}
     </div>
+    </>
   );
 }
 

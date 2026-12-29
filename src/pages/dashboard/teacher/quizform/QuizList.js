@@ -34,7 +34,7 @@ function QuizList({ onCreate }) {
           <span className="icon text-white-50">
             <i className="fas fa-plus"></i>
           </span>
-          <span className="text">New Quiz</span>
+          <span className="text font-weight-bold">New Quiz</span>
         </button>
       </div>
 

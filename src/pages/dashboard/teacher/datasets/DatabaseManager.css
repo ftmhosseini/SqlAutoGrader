@@ -14,7 +14,6 @@
 
 .dataset-manager {
   width: 100%;
-  padding: 8px;
   color: var(--ds-text, #1d2a39) !important;
 }
 
@@ -85,7 +84,6 @@
 }
 
 .dataset-manager .card-meta {
-  padding: 6px 10px;
   border-radius: 999px;
   background: var(--ds-accent);
   color: var(--ds-primary, #4a76c5) !important;

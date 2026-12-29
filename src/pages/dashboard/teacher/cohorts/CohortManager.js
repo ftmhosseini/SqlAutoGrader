@@ -44,7 +44,7 @@ const renderStudentList = (cohort) => {
     <>
     {/* <div className="container-fluid py-4"> */}
   <PageTitle title={"Cohorts"}/>
-      <div className="d-sm-flex align-items-center justify-content-between mb-4 px-3">
+      <div className="d-sm-flex align-items-center justify-content-between mb-4 px-3 pt-3">
         {/* <h1 className="h3 mb-0 text-gray-800 font-weight-bold">Cohorts</h1> */}
         
         <button 
@@ -58,7 +58,7 @@ const renderStudentList = (cohort) => {
           <span className="icon text-white-50">
             <i className={`fas ${expanded === "create" ? 'fa-times' : 'fa-plus'}`}></i>
           </span>
-          <span className="text">{expanded === "create" ? "Cancel" : "New Cohort"}</span>
+          <span className="text font-weight-bold">{expanded === "create" ? "Cancel" : "New Cohort"}</span>
         </button>
       </div>
 
