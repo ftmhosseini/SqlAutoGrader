@@ -42,13 +42,12 @@ jobs:
         with:
           node-version: 20
 
-      - run: rm -rf node_modules/.cache
       - run: npm ci
 
       - uses: cypress-io/github-action@v6
         with:
           build: npm run build
-          start: npm start
+          start: npx serve -s build -l 3000
           wait-on: 'http://localhost:3000'
           wait-on-timeout: 120
           spec: ${{ matrix.spec }}
