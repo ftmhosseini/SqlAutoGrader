@@ -21,6 +21,20 @@ jobs:
           - cypress/e2e/about.cy.js
           - cypress/e2e/navigation.cy.js
           - cypress/e2e/student-assignment-page.cy.js
+    env:
+      CI: false
+      REACT_APP_FIREBASE_API_KEY: ${{ secrets.REACT_APP_FIREBASE_API_KEY }}
+      REACT_APP_FIREBASE_AUTH_DOMAIN: ${{ secrets.REACT_APP_FIREBASE_AUTH_DOMAIN }}
+      REACT_APP_FIREBASE_PROJECT_ID: ${{ secrets.REACT_APP_FIREBASE_PROJECT_ID }}
+      REACT_APP_FIREBASE_STORAGE_BUCKET: ${{ secrets.REACT_APP_FIREBASE_STORAGE_BUCKET }}
+      REACT_APP_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.REACT_APP_FIREBASE_MESSAGING_SENDER_ID }}
+      REACT_APP_FIREBASE_APP_ID: ${{ secrets.REACT_APP_FIREBASE_APP_ID }}
+      REACT_APP_GROQ_API_KEY: ${{ secrets.REACT_APP_GROQ_API_KEY }}
+      REACT_APP_FIREBASE_VAPID_KEY: ${{ secrets.REACT_APP_FIREBASE_VAPID_KEY }}
+      CYPRESS_STUDENT_EMAIL: ${{ secrets.STUDENT_EMAIL }}
+      CYPRESS_STUDENT_PASSWORD: ${{ secrets.STUDENT_PASSWORD }}
+      CYPRESS_TEACHER_EMAIL: ${{ secrets.TEACHER_EMAIL }}
+      CYPRESS_TEACHER_PASSWORD: ${{ secrets.TEACHER_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
 
@@ -29,7 +43,6 @@ jobs:
           node-version: 20
           cache: 'npm'
 
-      # Clean install dependencies
       - run: npm ci
 
       - uses: cypress-io/github-action@v6
@@ -40,25 +53,7 @@ jobs:
           wait-on-timeout: 120
           spec: ${{ matrix.spec }}
           browser: chrome
-        env:
-          CI: false
-          # Firebase Frontend Envs
-          REACT_APP_FIREBASE_API_KEY: ${{ secrets.REACT_APP_FIREBASE_API_KEY }}
-          REACT_APP_FIREBASE_AUTH_DOMAIN: ${{ secrets.REACT_APP_FIREBASE_AUTH_DOMAIN }}
-          REACT_APP_FIREBASE_PROJECT_ID: ${{ secrets.REACT_APP_FIREBASE_PROJECT_ID }}
-          REACT_APP_FIREBASE_STORAGE_BUCKET: ${{ secrets.REACT_APP_FIREBASE_STORAGE_BUCKET }}
-          REACT_APP_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.REACT_APP_FIREBASE_MESSAGING_SENDER_ID }}
-          REACT_APP_FIREBASE_APP_ID: ${{ secrets.REACT_APP_FIREBASE_APP_ID }}
-          REACT_APP_GROQ_API_KEY: ${{ secrets.REACT_APP_GROQ_API_KEY }}
-          REACT_APP_FIREBASE_VAPID_KEY: ${{ secrets.REACT_APP_FIREBASE_VAPID_KEY }}
-          
-          # FIXED: These match Cypress.env('STUDENT_EMAIL') inside your test files perfectly now
-          CYPRESS_STUDENT_EMAIL: ${{ secrets.STUDENT_EMAIL }}
-          CYPRESS_STUDENT_PASSWORD: ${{ secrets.STUDENT_PASSWORD }}
-          CYPRESS_TEACHER_EMAIL: ${{ secrets.TEACHER_EMAIL }}
-          CYPRESS_TEACHER_PASSWORD: ${{ secrets.TEACHER_PASSWORD }}
 
-      # Save screenshots only if a test fails
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -66,7 +61,6 @@ jobs:
           path: cypress/screenshots
           retention-days: 7
 
-      # Save videos always for debugging purposes
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -78,6 +72,15 @@ jobs:
     needs: cypress-tests
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
+    env:
+      CI: false
+      REACT_APP_FIREBASE_API_KEY: ${{ secrets.REACT_APP_FIREBASE_API_KEY }}
+      REACT_APP_FIREBASE_AUTH_DOMAIN: ${{ secrets.REACT_APP_FIREBASE_AUTH_DOMAIN }}
+      REACT_APP_FIREBASE_PROJECT_ID: ${{ secrets.REACT_APP_FIREBASE_PROJECT_ID }}
+      REACT_APP_FIREBASE_STORAGE_BUCKET: ${{ secrets.REACT_APP_FIREBASE_STORAGE_BUCKET }}
+      REACT_APP_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.REACT_APP_FIREBASE_MESSAGING_SENDER_ID }}
+      REACT_APP_FIREBASE_APP_ID: ${{ secrets.REACT_APP_FIREBASE_APP_ID }}
+      REACT_APP_GROQ_API_KEY: ${{ secrets.REACT_APP_GROQ_API_KEY }}
     steps:
       - uses: actions/checkout@v4
 
@@ -89,15 +92,6 @@ jobs:
       - run: npm ci
 
       - run: npm run build
-        env:
-          CI: false
-          REACT_APP_FIREBASE_API_KEY: ${{ secrets.REACT_APP_FIREBASE_API_KEY }}
-          REACT_APP_FIREBASE_AUTH_DOMAIN: ${{ secrets.REACT_APP_FIREBASE_AUTH_DOMAIN }}
-          REACT_APP_FIREBASE_PROJECT_ID: ${{ secrets.REACT_APP_FIREBASE_PROJECT_ID }}
-          REACT_APP_FIREBASE_STORAGE_BUCKET: ${{ secrets.REACT_APP_FIREBASE_STORAGE_BUCKET }}
-          REACT_APP_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.REACT_APP_FIREBASE_MESSAGING_SENDER_ID }}
-          REACT_APP_FIREBASE_APP_ID: ${{ secrets.REACT_APP_FIREBASE_APP_ID }}
-          REACT_APP_GROQ_API_KEY: ${{ secrets.REACT_APP_GROQ_API_KEY }}
 
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
