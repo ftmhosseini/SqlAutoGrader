@@ -44,12 +44,17 @@ jobs:
 
       - run: npm ci
 
+      - run: npm run build
+
+      - name: Start static server
+        run: npx serve -s build -l 3000 &
+
+      - name: Wait for server
+        run: npx wait-on http://localhost:3000 --timeout 60000
+
       - uses: cypress-io/github-action@v6
         with:
-          build: npm run build
-          start: npx serve -s build -l 3000
-          wait-on: 'http://localhost:3000'
-          wait-on-timeout: 120
+          install: false
           spec: ${{ matrix.spec }}
           browser: chrome
 
